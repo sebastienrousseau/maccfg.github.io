@@ -289,6 +289,15 @@ h1, h2, h3, h4, p, li, dd, dt, figcaption {
   gap: 0.5rem;
 }
 
+/* The generator prints a shortcut hint ("K") after the search label,
+   which makes the visible text "Search K" while the accessible name is
+   "Search" (WCAG 2.5.3, axe label-content-name-mismatch). The hint is
+   not needed to use the button, so it is not shown. !important because
+   the generator injects its stylesheet after this one. */
+#ssg-search-btn kbd {
+  display: none !important;
+}
+
 /* The three-state mode control: System, Light, Dark. */
 #mode-toggle.theme-toggle {
   appearance: none;
