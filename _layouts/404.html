@@ -1,12 +1,12 @@
 {{#extends "base"}}
 {{#block "main"}}
-<!-- SPDX-FileCopyrightText: 2022-2026 Sebastien Rousseau -->
-<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
-<section class="hero">
+<!-- SPDX-License-Identifier: MIT -->
+<section class="hero hero-plain">
   <div class="container hero-copy">
     <p class="eyebrow">{{eyebrow}}</p>
     <h1>{{headline}}</h1>
-    <p class="lead">{{subtitle}}</p>
+    <p class="lead">{{lead}}</p>
+    {{#if cta_home}}<p class="hero-actions"><a class="btn btn-primary" href="{{site_path}}">{{cta_home}}</a></p>{{/if}}
   </div>
 </section>
 

@@ -7,7 +7,10 @@ based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
-- The maccfg.com guide, built with ssg 0.0.77 on its own maccfg theme:
+- The maccfg.com guide, built with ssg 0.0.77 on the anonymous Handbook
+  theme (`themes/handbook` in ssg-themes), whose layouts take the
+  site's name, links, images and labels from front matter (`brand.yml`,
+  copied into each page by `make brand`):
   the Mac M-Series Software Development Setup Guide on one page, ported
   from the library's README (the page GitHub Pages built), with every
   section keeping its old `#fragment`, and a 404 page served with a 404
@@ -19,8 +22,12 @@ based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Hosting on Cloudflare Workers static assets: `maccfg-preview` on
   workers.dev for feature branches and `maccfg` on `maccfg.com/*` from
   `main`, held back until `MACCFG_APEX_CUTOVER` is `true`.
-- Build checks: colour-token contrast, ssg's quality gate and audit,
-  fragment and SRI checks, and canonical URL checks; CodeQL and
+- A three-state System / Light / Dark mode control in the header, named
+  for the mode it is in, beside the search button; every link outside
+  running text is a 44px target, command blocks wrap at 320 px, and
+  paragraphs sit 1.6 line heights apart (WCAG 1.4.8).
+- Build checks: brand keys in step with `brand.yml`, colour-token
+  contrast, ssg's quality gate and audit, fragment and SRI checks, and canonical URL checks; CodeQL and
   Dependabot for the workflows' actions.
 
 ### Fixed

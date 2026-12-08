@@ -2,6 +2,10 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 """WCAG contrast gate for the colour tokens in _layouts/styles.css.
 
+The tokens are the handbook theme's (gallery vocabulary: --bg,
+--surface, --ink, --accent, --line, ...); the theme repository gates
+the same pairs and its Display P3 block.
+
 The luminance and ratio formulas are those of scripts/contrast.py in
 github.com/sebastienrousseau/ssg-themes.github.io (MIT). Every pair below
 is checked in the light block and in both dark blocks (the
@@ -22,15 +26,21 @@ from pathlib import Path
 CSS = Path(__file__).resolve().parent.parent / "_layouts" / "styles.css"
 TEXT = 7.0
 NON_TEXT = 3.0
-GROUNDS = ("--bg", "--bg-soft")
+GROUNDS = ("--bg", "--bg-soft", "--surface", "--surface-soft")
 TEXT_PAIRS = [
     (ink, ground)
     for ink in ("--ink", "--ink-soft", "--ink-muted", "--accent", "--accent-hover")
     for ground in GROUNDS
-] + [("--accent-ink", "--accent"), ("--accent-ink", "--accent-hover")]
-UI_PAIRS = [(ui, ground) for ui in ("--border", "--focus") for ground in GROUNDS]
+] + [
+    ("--accent-ink", "--accent"),
+    ("--accent-ink", "--accent-hover"),
+    ("--on-accent-soft", "--accent-soft"),
+]
+UI_PAIRS = [(ui, ground) for ui in ("--line", "--focus") for ground in GROUNDS]
+# The light block opens the handbook theme's token section; the
+# prefers-color-scheme dark block and the explicit toggle follow it.
 BLOCKS = {
-    "light": ":root {",
+    "light": ':root,\n:root[data-theme="light"] {',
     "dark (media)": ':root:not([data-theme="light"]) {',
     "dark (toggle)": ':root[data-theme="dark"] {',
 }

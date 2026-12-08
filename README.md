@@ -20,8 +20,8 @@ make build   # build into public/ and run every check
 make serve   # build, then serve public/ on http://127.0.0.1:8000
 ```
 
-`make build` fails on a colour token under its WCAG floor, a failed ssg
-quality gate or audit, a dangling `#fragment`, an SRI mismatch or a
+`make build` fails on a page whose brand keys are stale, a colour
+token under its WCAG floor, a failed ssg quality gate or audit, a dangling `#fragment`, an SRI mismatch or a
 non-canonical URL.
 
 ## Layout
@@ -29,7 +29,8 @@ non-canonical URL.
 | Path | What it is |
 | --- | --- |
 | `_posts/` | The guide (`index.md`) and the 404 page |
-| `_layouts/` | The maccfg theme, kept identical to `themes/maccfg` in [ssg-themes](https://github.com/sebastienrousseau/ssg-themes.github.io) (`make theme-sync`) |
+| `brand.yml` | The site's name, links, images and labels, copied into every page's front matter by `make brand` |
+| `_layouts/` | The anonymous Handbook theme, kept identical to `themes/handbook` in [ssg-themes](https://github.com/sebastienrousseau/ssg-themes.github.io) (`make theme-sync`) |
 | `scripts/` | Post-build steps and checks |
 | `_redirects` | Old URLs of the GitHub Pages build |
 | `wrangler.jsonc`, `worker/` | Cloudflare Workers static assets |
