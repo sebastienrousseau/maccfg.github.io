@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<!-- SPDX-FileCopyrightText: 2022-2026 Sebastien Rousseau -->
+<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+<!-- The maccfg.com shell. The no-js class is removed before first paint. -->
+<html lang="{{language}}" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta itemprop="datePublished" content="{{item_pub_date}}" id="date" />
+    <meta itemprop="dateModified" content="{{last_build_date}}" id="last-modified" />
+    <title>{{title}}</title>
+
+    <!-- Same-origin scripts and styles, no inline code. Images come only
+         from cloudcdn.pro, the one host every image in the portfolio uses. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data: https://cloudcdn.pro; style-src 'self'; script-src 'self'; connect-src 'self'; font-src 'self'; manifest-src 'self'; form-action 'self'"
+    />
+    <meta http-equiv="Permissions-Policy" content="accelerometer=(), camera=(), geolocation=(), gyroscope=(), microphone=(), payment=(), usb=()" />
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+    {{!primary}}
+    {{!opengraph}}
+    {{!twitter}}
+    {{!apple}}
+    {{!microsoft}}
+
+    <meta property="og:image" content="https://cloudcdn.pro/maccfg/v1/banners/maccfg.webp" />
+    <meta property="og:image:width" content="834" />
+    <meta property="og:image:height" content="275" />
+    <meta property="og:image:alt" content="{{banner_alt}}" />
+    <meta name="twitter:image" content="https://cloudcdn.pro/maccfg/v1/banners/maccfg.webp" />
+
+    <link rel="alternate" href="{{url}}" hreflang="{{hreflang}}" />
+    <link rel="canonical" href="{{url}}" />
+    <link rel="manifest" href="/manifest.json" />
+
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111317" media="(prefers-color-scheme: dark)" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://maccfg.com/#website",
+            "url": "https://maccfg.com/",
+            "name": "maccfg",
+            "description": "{{description}}",
+            "inLanguage": "{{language}}",
+            "publisher": { "@id": "https://maccfg.com/#author" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://maccfg.com/#author",
+            "name": "Sebastien Rousseau",
+            "url": "https://sebastienrousseau.com/"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://maccfg.com/#maccfg",
+            "name": "maccfg",
+            "description": "Shell scripts that set up an Apple Silicon Mac for software development: Homebrew, its casks, fonts, formulae and Quick Look plugins, Mac App Store apps and macOS defaults.",
+            "programmingLanguage": "Shell",
+            "runtimePlatform": "macOS",
+            "license": ["https://www.apache.org/licenses/LICENSE-2.0", "https://opensource.org/licenses/MIT"],
+            "codeRepository": "https://github.com/sebastienrousseau/maccfg",
+            "author": { "@id": "https://maccfg.com/#author" }
+          },
+          {
+            "@type": "WebPage",
+            "@id": "{{url}}#webpage",
+            "url": "{{url}}",
+            "name": "{{title}}",
+            "description": "{{description}}",
+            "inLanguage": "{{language}}",
+            "isPartOf": { "@id": "https://maccfg.com/#website" },
+            "about": { "@id": "https://maccfg.com/#maccfg" },
+            "author": { "@id": "https://maccfg.com/#author" },
+            "datePublished": "{{date}}"
+          }
+        ]
+      }
+    </script>
+
+    <link rel="stylesheet" href="{{site_path}}styles.css" />
+    <script src="{{site_path}}theme-init.js"></script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    {{> header}}
+
+    <main id="main-content">
+      {{#block "main"}}{{/block}}
+    </main>
+
+    {{> footer}}
+
+    <script src="{{site_path}}main.js" defer></script>
+  </body>
+</html>
