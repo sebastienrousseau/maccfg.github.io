@@ -1,0 +1,13 @@
+# Workers static assets redirects (Cloudflare _redirects format).
+# GitHub Pages built maccfg.com from the library repository with Jekyll,
+# which published every file in it. These are the old URLs that served
+# a file; each now points at that file in the repository.
+/README.md / 301
+/src/* https://github.com/sebastienrousseau/maccfg/blob/main/src/:splat 301
+/assets/* https://github.com/sebastienrousseau/maccfg/blob/main/assets/:splat 301
+/LICENSE https://github.com/sebastienrousseau/maccfg/blob/main/LICENSE 301
+/LICENSE-APACHE https://github.com/sebastienrousseau/maccfg/blob/main/LICENSE-APACHE 301
+/LICENSE-MIT https://github.com/sebastienrousseau/maccfg/blob/main/LICENSE-MIT 301
+/COPYRIGHT https://github.com/sebastienrousseau/maccfg/blob/main/COPYRIGHT 301
+/Makefile https://github.com/sebastienrousseau/maccfg/blob/main/Makefile 301
+/package.json https://github.com/sebastienrousseau/maccfg/blob/main/package.json 301
