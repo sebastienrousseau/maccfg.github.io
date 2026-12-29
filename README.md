@@ -39,7 +39,7 @@ non-canonical URL.
 ## Deploy
 
 `.github/workflows/deploy-cloudflare.yml` deploys `public/` to
-`maccfg-preview` on workers.dev from `feat/**` branches and to `maccfg`
+`maccfg-site-preview` on workers.dev from `feat/**` branches and to `maccfg-site`
 on `maccfg.com/*` from `main`. Production also needs the repository
 variable `MACCFG_APEX_CUTOVER` set to `true`.
 

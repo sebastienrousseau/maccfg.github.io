@@ -14,9 +14,10 @@ file on GitHub) and `/README.md` (to `/`), served by `_redirects`.
 
 ## 1. Hosting and deploy
 - [x] wrangler config: preview and env.production, route maccfg.com/*
-  (2026-12-08: `wrangler.jsonc` names `maccfg-preview` with
-  `workers_dev: true`, and `env.production` `maccfg` with route
-  `maccfg.com/*`, zone `maccfg.com`.)
+  (2026-12-29: `wrangler.jsonc` names `maccfg-site-preview` with
+  `workers_dev: true`, and `env.production` `maccfg-site` with route
+  `maccfg.com/*`, zone `maccfg.com`; renamed from `maccfg-preview` and
+  `maccfg`.)
 - [x] not_found_handling 404-page; html_handling auto-trailing-slash
   (2026-12-08, `wrangler dev` 4.168.0 on the build: `/` 200,
   `/no-such-page` 404 with the site's "Page not found", `/404` and
