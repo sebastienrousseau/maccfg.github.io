@@ -3,6 +3,16 @@
 All notable changes to maccfg.com are documented here. The format is
 based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.0.3]
+
+### Changed
+
+- The Cloudflare Workers say what they are: `maccfg` is now
+  `maccfg-site` and `maccfg-preview` is now `maccfg-site-preview`. The
+  route `maccfg.com/*` and the site itself are unchanged; the preview
+  moves to `maccfg-site-preview.team-rousseau-account.workers.dev`.
+- CodeQL actions updated to v4.39.7.
+
 ## [0.0.2]
 
 ### Added
